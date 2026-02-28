@@ -5,7 +5,6 @@ import os
 def main():
     os.makedirs("data_raw/weather", exist_ok=True)
 
-    # 你在 notebook 里用的坐标
     nyc = Point(40.7829, -73.9654)
 
     start = datetime(2023, 1, 1)
