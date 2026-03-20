@@ -97,6 +97,7 @@ We connected Snowflake to Google Cloud Storage (GCS) using an external stage and
 CREATE STAGE stg_master_hourly_borough
 URL='gcs://msba405-nyc-project/Processed/master_hourly_borough_v2/'
 FILE_FORMAT = (TYPE = PARQUET);
+```
 - **Transform Semi-Structured Data**  
   We flattened and dynamically extracted nested fields into structured columns.  
   **Output:** `v_master_hourly_borough_flat`
