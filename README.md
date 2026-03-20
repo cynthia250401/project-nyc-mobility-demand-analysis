@@ -89,7 +89,7 @@ Then create your own warehouse, database, and schema for the project.
 
 ---
 
-### 7.2 Data Import to Snowflake (`data import to snowflake.sql`)
+### 7.2 Data Import to Snowflake (`[`data import to snowflake.sql`](./time_series.ipynb)`)
 
 We connected Snowflake to Google Cloud Storage (GCS) using an external stage and Parquet file format:
 
@@ -98,9 +98,6 @@ CREATE STAGE stg_master_hourly_borough
 URL='gcs://msba405-nyc-project/Processed/master_hourly_borough_v2/'
 FILE_FORMAT = (TYPE = PARQUET);
 ```
-- **Transform Semi-Structured Data**  
-  We flattened and dynamically extracted nested fields into structured columns.  
-  **Output:** `v_master_hourly_borough_flat`
 
 - **Final Data Cleaning and Output Table**  
   We removed duplicated columns and filtered out invalid records to ensure a clean and consistent dataset for downstream analysis and visualization.  
