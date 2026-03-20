@@ -14,7 +14,7 @@ The project uses cloud-based tools and data engineering workflows, including Big
 
 ---
 
-## 2. Project Goal🎯
+## 2. Project Goal 🎯
 
 The goal of this project is to analyze how taxi demand varies across New York City and identify key factors that may influence these patterns, including weather conditions and 311 complaint activity. Multiple public datasets are integrated into a unified data pipeline to support efficient analysis and clear visualization.
 
