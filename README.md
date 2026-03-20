@@ -56,3 +56,5 @@ This dataset provides hourly weather information such as temperature, precipitat
 **Link:** https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip  
 
 Geographic data is used to support spatial mapping and borough/zone-level visualization in Tableau. It plays a key role in enabling map-based analysis in the final dashboard.
+
+
