@@ -89,7 +89,7 @@ Then create your own warehouse, database, and schema for the project.
 
 ---
 
-### 7.2 Data Import to Snowflake (`data_import_to_snowflake.sql`)
+### 7.2 Data Import to Snowflake (`data import to snowflake.sql`)
 
 We connected Snowflake to Google Cloud Storage (GCS) using an external stage and Parquet file format:
 
@@ -121,7 +121,7 @@ Main tasks include:
 
 ### 7.4 Tableau-Ready View
 
-Run `data_connect_to_tableau.sql`.
+Run `data connect to tableau.sql`.
 
 This script creates a Tableau-ready view by standardizing data types and selecting the fields required for visualization.
 
@@ -129,7 +129,7 @@ This script creates a Tableau-ready view by standardizing data types and selecti
 
 ### 7.5 Location-Level Tableau View
 
-Run `location_data_connect_to_tableau.sql`.
+Run `(location)data connect to tableau.sql`.
 
 This script creates a more detailed dataset for spatial analysis, preparing location-based features and ensuring compatibility with Tableau.
 
