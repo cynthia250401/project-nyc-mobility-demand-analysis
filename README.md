@@ -10,14 +10,7 @@ This project builds an end-to-end data pipeline that integrates multiple New Yor
 
 The final outputs include processed tables, a master dataset, and a Tableau dashboard that presents taxi demand patterns, borough-level trends, weather conditions, 311 activity, and geographic distributions across NYC.
 
-This project leverages cloud-based data engineering tools and workflows, including:
-- BigQuery  
-- Google Cloud Storage (GCS)  
-- Dataproc  
-- PySpark  
-- Snowflake  
-- SQL  
-- Tableau  
+The project uses cloud-based tools and data engineering workflows, including BigQuery, Google Cloud Storage (GCS), Dataproc, PySpark, Snowflake, SQL, and Tableau.
 
 ---
 
