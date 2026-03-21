@@ -149,27 +149,6 @@ gs://msba405-nyc-project/Processed/master_hourly_borough_v2/
 ```
 Note: path capitalization matters because both processed/ and Processed/ are used in this project.
 
-### 6.1 Google Cloud Setup
-
-Before running the pipeline, make sure you have:
-
-- access to a Google Cloud project  
-- access to Google Cloud Storage  
-- access to Dataproc and BigQuery  
-- `gcloud` and `bq` installed, or access to Google Cloud Shell  
-
-Our project bucket is:
-
-```bash
-gs://msba405-nyc-project/raw/
-gs://msba405-nyc-project/code/
-gs://msba405-nyc-project/processed/
-gs://msba405-nyc-project/Processed/
-gs://msba405-nyc-project/processed/taxi_hourly_zone/nyc_hourly_zone_final/
-gs://msba405-nyc-project/Processed/master_hourly_borough_v2/
-```
-Note: path capitalization matters because both processed/ and Processed/ are used in this project.
-
 ### 6.2 Recommended Pipeline Execution
 
 The recommended way to run the project is:
