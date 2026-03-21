@@ -118,7 +118,7 @@ Main tasks include:
 
 ### 7.4 Tableau-Ready View
 
-Run `data connect to tableau.sql`.
+Run [`data connect to tableau.sql`](./data%20connect%20to%20tableau.sql).
 
 This script creates a Tableau-ready view by standardizing data types and selecting the fields required for visualization.
 
@@ -126,7 +126,7 @@ This script creates a Tableau-ready view by standardizing data types and selecti
 
 ### 7.5 Location-Level Tableau View
 
-Run `(location)data connect to tableau.sql`.
+Run [`(location) data connect to tableau.sql`](./(location)%20data%20connect%20to%20tableau.sql).
 
 This script creates a more detailed dataset for spatial analysis, preparing location-based features and ensuring compatibility with Tableau.
 
