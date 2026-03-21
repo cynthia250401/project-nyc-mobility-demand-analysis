@@ -1,5 +1,4 @@
-# Repository for Team 3
-# MSBA 405 Final Project README 🚀
+# TEAM 3 - MSBA 405 Final Project README 🚀
 ## NYC Taxi Demand Pipeline
 
 ---
