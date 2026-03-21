@@ -63,13 +63,11 @@ The GitHub repository contains the main pipeline script, supporting processing s
 The GitHub repository contains the main pipeline script, supporting processing scripts, the project notebook, and the README documentation. Most of the project logic is stored in the scripts/ folder, while the top-level files provide supporting materials for the project.
 
 **Orchestration:**
-- run_nyc_pipeline_final.sh, main entry point for the full pipeline. Orchestrates the overall workflow in the correct sequence across BigQuery, Dataproc, and GCS.
+- `scripts/run_nyc_pipeline_final.sh` — Main entry point for the full pipeline. Orchestrates the workflow across BigQuery, Dataproc, and GCS.
 
-- `README.md`  
-  Project documentation and reproduction instructions.
+- `README.md`  Project documentation and reproduction instructions.
 
-- `pipeline.sh`  
-  Top-level pipeline script stored in the repository.
+- `pipeline.sh` Top-level pipeline script stored in the repository.
 
 - `data_processed.ipynb`  
   Notebook used during processing and analysis.
