@@ -158,8 +158,14 @@ Before running the pipeline, make sure you have:
 Our project bucket is:
 
 ```bash
-gs://msba405-nyc-project
+gs://msba405-nyc-project/raw/
+gs://msba405-nyc-project/code/
+gs://msba405-nyc-project/processed/
+gs://msba405-nyc-project/Processed/
+gs://msba405-nyc-project/processed/taxi_hourly_zone/nyc_hourly_zone_final/
+gs://msba405-nyc-project/Processed/master_hourly_borough_v2/
 ```
+Note: path capitalization matters because both processed/ and Processed/ are used in this project.
 
 ---
 
