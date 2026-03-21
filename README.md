@@ -1,6 +1,6 @@
 # Repository for team3
 # MSBA 405 Final Project README 🚀
-## NYC Taxi, 311 Complaints, Weather, and Geographic Data Pipeline
+## NYC Taxi Demand Pipeline
 
 ---
 
@@ -57,22 +57,24 @@ This dataset provides hourly weather information such as temperature, precipitat
 
 Geographic data is used to support spatial mapping and borough/zone-level visualization in Tableau. It plays a key role in enabling map-based analysis in the final dashboard.
 
+## 4. Repository Structure
+The GitHub repository contains the main pipeline script, supporting processing scripts, the project notebook, and the README documentation. Most of the project logic is stored in the `scripts/` folder, while the top-level files provide the main entry point and supporting materials.
 
+The GitHub repository contains the main pipeline script, supporting processing scripts, the project notebook, and the README documentation. Most of the project logic is stored in the scripts/ folder, while the top-level files provide supporting materials for the project.
 
+**Orchestration:**
+run_nyc_pipeline_final.sh, main entry point for the full pipeline. Orchestrates the overall workflow in the correct sequence across BigQuery, Dataproc, and GCS.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+Key files in the repository include:
+- README.md, which provides project documentation and reproduction instructions
+- pipeline.sh, a top-level pipeline script stored in the repository
+- data_processed.ipynb, a notebook used during processing and analysis
+- scripts/reprocess_weather_v2_final.sql, which preprocesses weather data in BigQuery
+- scripts/extract_weather_v2_final.sh, which exports cleaned weather data from BigQuery to GCS
+- scripts/311_hourly_borough_final.py, which aggregates 311 service requests into hourly borough totals
+- scripts/etl_taxi_hourly_zone_final.py, which processes raw taxi trip data
+- scripts/etl_taxi_hourly_borough_final.py, which maps taxi zones to boroughs
+- scripts/build_master_table_v2_final.py, which joins taxi, weather, and 311 data into the final master table
 
 
 ---
