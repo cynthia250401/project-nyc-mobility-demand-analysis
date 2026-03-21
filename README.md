@@ -89,7 +89,7 @@ Then create your own warehouse, database, and schema for the project.
 
 ---
 
-### 7.2 Data Import to Snowflake (`[`data import to snowflake.sql`](./time_series.ipynb)`)
+### 7.2 Data Import to Snowflake ([data import to snowflake.sql](./data%20import%20to%20snowflake.sql))
 
 We connected Snowflake to Google Cloud Storage (GCS) using an external stage and Parquet file format:
 
