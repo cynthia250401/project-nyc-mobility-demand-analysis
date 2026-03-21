@@ -65,16 +65,32 @@ The GitHub repository contains the main pipeline script, supporting processing s
 **Orchestration:**
 - run_nyc_pipeline_final.sh, main entry point for the full pipeline. Orchestrates the overall workflow in the correct sequence across BigQuery, Dataproc, and GCS.
 
-Key files in the repository include:
-- README.md, which provides project documentation and reproduction instructions
-- pipeline.sh, a top-level pipeline script stored in the repository
-- data_processed.ipynb, a notebook used during processing and analysis
-- scripts/reprocess_weather_v2_final.sql, which preprocesses weather data in BigQuery
-- scripts/extract_weather_v2_final.sh, which exports cleaned weather data from BigQuery to GCS
-- scripts/311_hourly_borough_final.py, which aggregates 311 service requests into hourly borough totals
-- scripts/etl_taxi_hourly_zone_final.py, which processes raw taxi trip data
-- scripts/etl_taxi_hourly_borough_final.py, which maps taxi zones to boroughs
-- scripts/build_master_table_v2_final.py, which joins taxi, weather, and 311 data into the final master table
+- `README.md`  
+  Project documentation and reproduction instructions.
+
+- `pipeline.sh`  
+  Top-level pipeline script stored in the repository.
+
+- `data_processed.ipynb`  
+  Notebook used during processing and analysis.
+
+- `scripts/reprocess_weather_v2_final.sql`  
+  Preprocesses weather data in BigQuery.
+
+- `scripts/extract_weather_v2_final.sh`  
+  Exports cleaned weather data from BigQuery to GCS.
+
+- `scripts/311_hourly_borough_final.py`  
+  Aggregates 311 service requests into hourly borough totals.
+
+- `scripts/etl_taxi_hourly_zone_final.py`  
+  Processes raw taxi trip data.
+
+- `scripts/etl_taxi_hourly_borough_final.py`  
+  Maps taxi zones to boroughs.
+
+- `scripts/build_master_table_v2_final.py`  
+  Joins taxi, weather, and 311 data into the final master table.
 
 
 ---
