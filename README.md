@@ -102,7 +102,7 @@ This repository contains the scripts, SQL files, notebooks, and documentation us
 
 ---
 
-## 5. Pipeline Workflow ☁️
+## 5. Pipeline Workflow ⚙️
 
 The pipeline is built across multiple cloud tools:
 
