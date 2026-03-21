@@ -107,7 +107,7 @@ FILE_FORMAT = (TYPE = PARQUET);
 
 ### 7.3 Time Series Analysis
 
-We used `time_series.ipynb` to analyze trends and patterns in taxi demand over time.
+We used `[`time_series.ipynb`](./time_series.ipynb)` to analyze trends and patterns in taxi demand over time.
 
 Main tasks include:
 - Time-based aggregation  
