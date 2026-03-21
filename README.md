@@ -59,7 +59,7 @@ Geographic data is used to support spatial mapping and borough/zone-level visual
 
 ---
 
-## 4. Repository Structure 📁
+## 4. Repository Structure 🗂️
 
 This repository contains the scripts, SQL files, notebooks, and documentation used in the project.
 
