@@ -99,7 +99,7 @@ Then create your own warehouse, database, and schema for the project.
 ---
 
 ### 7.2 Data Import to Snowflake 
-We used ([data import to snowflake.sql](./data%20import%20to%20snowflake.sql))connected Snowflake to Google Cloud Storage (GCS) using an external stage and Parquet file format:
+We used [data import to snowflake.sql](./data%20import%20to%20snowflake.sql) connected Snowflake to Google Cloud Storage (GCS) using an external stage and Parquet file format:
 
 
 - **Final Data Cleaning and Output Table**  
