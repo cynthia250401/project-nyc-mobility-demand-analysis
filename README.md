@@ -77,7 +77,7 @@ Geographic data is used to support spatial mapping and borough/zone-level visual
 
 ---
 
-## 7. Snowflake
+## 7. Snowflake ☁️
 
 Snowflake was used to ingest, transform, and clean processed data before connecting final outputs to Tableau. In addition, time series analysis was performed in Python to capture temporal patterns in taxi demand.
 
@@ -132,7 +132,7 @@ This script creates a more detailed dataset for spatial analysis, preparing loca
 
 ---
 
-## 8. Tableau Dashboard
+## 8. Tableau Dashboard 🖥️
 
 The final Tableau dashboard presents key findings through clear and intuitive visualizations. It highlights taxi demand patterns across NYC, borough-level differences, the impact of weather conditions, and the relationship between 311 complaints and demand. Map-based visualizations enhance geographic insights.
 
