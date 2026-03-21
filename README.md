@@ -64,59 +64,42 @@ Geographic data is used to support spatial mapping and borough/zone-level visual
 This repository contains the scripts, SQL files, notebooks, and documentation used in the project.
 
 ### Main pipeline files
-- `pipeline.sh`  
-  Early ingestion pipeline script used to download raw source data.
+- `pipeline.sh`  Early ingestion pipeline script used to download raw source data.
 
-- `run_nyc_pipeline_final.sh`  
-  Main team cloud pipeline for weather, 311, taxi, borough bridge, and master table creation.
+- `run_nyc_pipeline_final.sh`  Main team cloud pipeline for weather, 311, taxi, borough bridge, and master table creation.
 
-- `run_full_pipeline_gcs_snowflake.sh`  
-  Extended pipeline that links the cloud pipeline, taxi zone processing, Snowflake loading, and validation.
+- `run_full_pipeline_gcs_snowflake.sh`  Extended pipeline that links the cloud pipeline, taxi zone processing, Snowflake loading, and validation.
 
 ### Main Snowflake SQL files
-- `data import to snowflake.sql`  
-  Imports the borough-level processed output into Snowflake and performs the main transformation and cleaning steps.
+- `data import to snowflake.sql`  Imports the borough-level processed output into Snowflake and performs the main transformation and cleaning steps.
 
-- `data connect to tableau.sql`  
-  Creates a Tableau-ready borough-level view.
+- `data connect to tableau.sql`  Creates a Tableau-ready borough-level view.
 
-- `(location) data connect to tableau.sql`  
-  Creates a Tableau-ready zone-level view for detailed location analysis.
+- `(location) data connect to tableau.sql`  Creates a Tableau-ready zone-level view for detailed location analysis.
 
 ### Main notebooks
-- `time_series.ipynb`  
-  Notebook for time series analysis.
+- `time_series.ipynb`  Notebook for time series analysis.
 
-- `data_processed.ipynb`  
-  Notebook used for processed data inspection and validation.
+- `data_processed.ipynb`  Notebook used for processed data inspection and validation.
 
 ### Main processing scripts in `scripts/`
-- `311_hourly_borough_final.py`  
-  Aggregates 311 complaint data to hourly borough-level totals.
+- `311_hourly_borough_final.py`  Aggregates 311 complaint data to hourly borough-level totals.
 
-- `clean_taxi_zone_pyspark.py`  
-  Cleans and aggregates taxi trip data into hourly zone-level outputs.
+- `clean_taxi_zone_pyspark.py`  Cleans and aggregates taxi trip data into hourly zone-level outputs.
 
-- `etl_taxi_hourly_zone_final.py`  
-  Processes monthly taxi parquet data into hourly zone-level aggregates.
+- `etl_taxi_hourly_zone_final.py`  Processes monthly taxi parquet data into hourly zone-level aggregates.
 
-- `etl_taxi_hourly_borough_final.py`  
-  Maps taxi zones to boroughs for borough-level integration.
+- `etl_taxi_hourly_borough_final.py`  Maps taxi zones to boroughs for borough-level integration.
 
-- `build_master_table_v2_final.py`  
-  Joins weather, taxi, and 311 data into the final master table.
+- `build_master_table_v2_final.py`  Joins weather, taxi, and 311 data into the final master table.
 
-- `download_311_2023_2025.sh`  
-  Downloads 311 data.
+- `download_311_2023_2025.sh`  Downloads 311 data.
 
-- `download_taxi_2023_2025.sh`  
-  Downloads taxi data.
+- `download_taxi_2023_2025.sh`  Downloads taxi data.
 
-- `download_weather_2023_2025.sh` / `download_weather_2023_2025.py`  
-  Downloads weather data.
+- `download_weather_2023_2025.sh` / `download_weather_2023_2025.py`  Downloads weather data.
 
-- `download_zone_lookup.sh`  
-  Downloads taxi zone lookup data.
+- `download_zone_lookup.sh`  Downloads taxi zone lookup data.
 
 ---
 
