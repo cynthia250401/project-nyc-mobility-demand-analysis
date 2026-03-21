@@ -57,32 +57,109 @@ This dataset provides hourly weather information such as temperature, precipitat
 
 Geographic data is used to support spatial mapping and borough/zone-level visualization in Tableau. It plays a key role in enabling map-based analysis in the final dashboard.
 
-## 4. Repository Structure
-The GitHub repository contains the main pipeline script, supporting processing scripts, the project notebook, and the README documentation. Most of the project logic is stored in the `scripts/` folder, while the top-level files provide the main entry point and supporting materials.
+---
 
-The GitHub repository contains the main pipeline script, supporting processing scripts, the project notebook, and the README documentation. Most of the project logic is stored in the scripts/ folder, while the top-level files provide supporting materials for the project.
+## 4. Repository Structure 📁
 
-**Orchestration:**
-- `scripts/run_nyc_pipeline_final.sh`  Main entry point for the full pipeline. Orchestrates the workflow across BigQuery, Dataproc, and GCS.
+This repository contains the scripts, SQL files, notebooks, and documentation used in the project.
 
-- `README.md`  Project documentation and reproduction instructions.
+### Main pipeline files
+- `pipeline.sh`  
+  Early ingestion pipeline script used to download raw source data.
 
-- `pipeline.sh` Top-level pipeline script stored in the repository.
+- `run_nyc_pipeline_final.sh`  
+  Main team cloud pipeline for weather, 311, taxi, borough bridge, and master table creation.
 
-- `data_processed.ipynb`  Notebook used during processing and analysis.
+- `run_full_pipeline_gcs_snowflake.sh`  
+  Extended pipeline that links the cloud pipeline, taxi zone processing, Snowflake loading, and validation.
 
-- `scripts/reprocess_weather_v2_final.sql`  Preprocesses weather data in BigQuery.
+### Main Snowflake SQL files
+- `data import to snowflake.sql`  
+  Imports the borough-level processed output into Snowflake and performs the main transformation and cleaning steps.
 
-- `scripts/extract_weather_v2_final.sh`  Exports cleaned weather data from BigQuery to GCS.
+- `data connect to tableau.sql`  
+  Creates a Tableau-ready borough-level view.
 
-- `scripts/311_hourly_borough_final.py`  Aggregates 311 service requests into hourly borough totals.
+- `(location) data connect to tableau.sql`  
+  Creates a Tableau-ready zone-level view for detailed location analysis.
 
-- `scripts/etl_taxi_hourly_zone_final.py`  Processes raw taxi trip data.
+### Main notebooks
+- `time_series.ipynb`  
+  Notebook for time series analysis.
 
-- `scripts/etl_taxi_hourly_borough_final.py`  Maps taxi zones to boroughs.
+- `data_processed.ipynb`  
+  Notebook used for processed data inspection and validation.
 
-- `scripts/build_master_table_v2_final.py`  Joins taxi, weather, and 311 data into the final master table.
+### Main processing scripts in `scripts/`
+- `311_hourly_borough_final.py`  
+  Aggregates 311 complaint data to hourly borough-level totals.
 
+- `clean_taxi_zone_pyspark.py`  
+  Cleans and aggregates taxi trip data into hourly zone-level outputs.
+
+- `etl_taxi_hourly_zone_final.py`  
+  Processes monthly taxi parquet data into hourly zone-level aggregates.
+
+- `etl_taxi_hourly_borough_final.py`  
+  Maps taxi zones to boroughs for borough-level integration.
+
+- `build_master_table_v2_final.py`  
+  Joins weather, taxi, and 311 data into the final master table.
+
+- `download_311_2023_2025.sh`  
+  Downloads 311 data.
+
+- `download_taxi_2023_2025.sh`  
+  Downloads taxi data.
+
+- `download_weather_2023_2025.sh` / `download_weather_2023_2025.py`  
+  Downloads weather data.
+
+- `download_zone_lookup.sh`  
+  Downloads taxi zone lookup data.
+
+---
+
+## 5. Pipeline Workflow ☁️
+
+The pipeline is built across multiple cloud tools:
+
+- **Google Cloud Storage (GCS):** stores raw and processed outputs  
+- **BigQuery:** used for weather reprocessing  
+- **Dataproc + PySpark:** used for 311 aggregation, taxi processing, borough mapping, and final table generation  
+- **Snowflake:** used for loading processed outputs, further transformation, and Tableau-ready views  
+- **Tableau:** used for dashboard visualization  
+
+The project produces two major analytical outputs:
+
+- a **borough-level master dataset** integrating taxi, weather, and 311 data  
+- a **zone-level taxi dataset** for more detailed geographic and spatial analysis  
+
+---
+
+## 6. How to Run the Pipeline ▶️
+
+This project can be run in two stages:
+
+1. Run the Google Cloud / GCS pipeline  
+2. Run the Snowflake SQL workflow and connect the outputs to Tableau  
+
+This two-stage process is the most stable and recommended workflow.
+
+### 6.1 Google Cloud Setup
+
+Before running the pipeline, make sure you have:
+
+- access to a Google Cloud project  
+- access to Google Cloud Storage  
+- access to Dataproc and BigQuery  
+- `gcloud` and `bq` installed, or access to Google Cloud Shell  
+
+Our project bucket is:
+
+```bash
+gs://msba405-nyc-project
+```
 
 ---
 
