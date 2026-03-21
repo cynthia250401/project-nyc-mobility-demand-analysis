@@ -149,6 +149,73 @@ gs://msba405-nyc-project/Processed/master_hourly_borough_v2/
 ```
 Note: path capitalization matters because both processed/ and Processed/ are used in this project.
 
+### 6.1 Google Cloud Setup
+
+Before running the pipeline, make sure you have:
+
+- access to a Google Cloud project  
+- access to Google Cloud Storage  
+- access to Dataproc and BigQuery  
+- `gcloud` and `bq` installed, or access to Google Cloud Shell  
+
+Our project bucket is:
+
+```bash
+gs://msba405-nyc-project/raw/
+gs://msba405-nyc-project/code/
+gs://msba405-nyc-project/processed/
+gs://msba405-nyc-project/Processed/
+gs://msba405-nyc-project/processed/taxi_hourly_zone/nyc_hourly_zone_final/
+gs://msba405-nyc-project/Processed/master_hourly_borough_v2/
+```
+Note: path capitalization matters because both processed/ and Processed/ are used in this project.
+
+### 6.2 Recommended Pipeline Execution
+
+The recommended way to run the project is:
+
+```bash
+bash run_full_pipeline_gcs_snowflake.sh
+```
+This script is the full workflow entry point. It links the cloud pipeline and the Snowflake loading process, so the project can be executed in a more complete end-to-end sequence.
+
+The script performs the following tasks:
+	1.	downloads required support files from GCS
+	2.	runs the main cloud pipeline
+	3.	runs the taxi zone-level parquet generation step
+	4.	runs Snowflake SQL loading scripts
+	5.	performs validation queries
+
+The main team cloud pipeline is handled by:
+
+```bash
+bash run_nyc_pipeline_final.sh
+```
+This script is the core Google Cloud pipeline and is responsible for:
+	1.	reprocessing weather data in BigQuery
+	2.	exporting weather data to GCS parquet
+	3.	aggregating 311 complaint data in Dataproc
+	4.	processing taxi trip data into hourly outputs
+	5.	mapping taxi zones to boroughs
+	6.	building the final borough-level master table
+
+In other words, run_full_pipeline_gcs_snowflake.sh uses run_nyc_pipeline_final.sh as the main cloud-processing component and then continues with Snowflake loading and validation.
+
+This workflow assumes:
+	•	gcloud is configured
+	•	Snowflake CLI is installed
+	•	a Snowflake connection named main already exists
+
+### 6.3 Validation
+
+After running the full pipeline and Snowflake loading steps, the outputs can be validated with:
+
+```bash
+snow sql -c main -q "SELECT COUNT(*) FROM SNOWFLAKE_LEARNING_DB.PUBLIC.NYC_HOURLY_ZONE_FINAL_GCS;"
+snow sql -c main -q "SELECT MIN(hour_ts), MAX(hour_ts) FROM SNOWFLAKE_LEARNING_DB.PUBLIC.NYC_HOURLY_ZONE_FINAL_GCS;"
+```
+In our project environment, the zone-level table covered the time range from 2023-01-01 00:00:00 to 2025-11-30 23:00:00.
+
 ---
 
 ## 7. Snowflake ☁️
