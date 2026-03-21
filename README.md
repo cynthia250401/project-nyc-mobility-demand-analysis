@@ -107,15 +107,9 @@ Then create your own warehouse, database, and schema for the project.
 
 ---
 
-### 7.2 Data Import to Snowflake ([data import to snowflake.sql](./data%20import%20to%20snowflake.sql))
+### 7.2 Data Import to Snowflake 
+We used ([data import to snowflake.sql](./data%20import%20to%20snowflake.sql))connected Snowflake to Google Cloud Storage (GCS) using an external stage and Parquet file format:
 
-We connected Snowflake to Google Cloud Storage (GCS) using an external stage and Parquet file format:
-
-```sql
-CREATE STAGE stg_master_hourly_borough
-URL='gcs://msba405-nyc-project/Processed/master_hourly_borough_v2/'
-FILE_FORMAT = (TYPE = PARQUET);
-```
 
 - **Final Data Cleaning and Output Table**  
   We removed duplicated columns and filtered out invalid records to ensure a clean and consistent dataset for downstream analysis and visualization.  
@@ -125,7 +119,7 @@ FILE_FORMAT = (TYPE = PARQUET);
 
 ### 7.3 Time Series Analysis
 
-We used [time_series.ipynb](./time_series.ipynb)to analyze trends and patterns in taxi demand over time.
+We used [time_series.ipynb](./time_series.ipynb) to analyze trends and patterns in taxi demand over time.
 
 Main tasks include:
 - Time-based aggregation  
