@@ -99,7 +99,7 @@ This repository contains the scripts, SQL files, notebooks, and documentation us
 - `download_weather_2023_2025.sh` / `download_weather_2023_2025.py`  Downloads weather data.
 
 - `download_zone_lookup.sh`  Downloads taxi zone lookup data.
-- 
+  
 - `taxi_zones.shp` and related shapefile components  Geographic boundary files used for Tableau map-based zone visualization.
 
 ---
