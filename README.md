@@ -54,7 +54,7 @@ This dataset provides hourly weather information such as temperature, precipitat
 **Source:** Taxi Zone Shapefile  
 **Link:** https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip  
 
-Geographic data is used to support spatial mapping and borough/zone-level visualization in Tableau. It plays a key role in enabling map-based analysis in the final dashboard.
+In this repository, the taxi zone shapefile components (`.shp`, `.shx`, `.dbf`, and related files) are included to support Tableau geographic mapping and zone-level spatial analysis. These files are used to draw taxi zone boundaries and connect processed taxi activity data to map-based visualizations.
 
 ---
 
@@ -99,6 +99,8 @@ This repository contains the scripts, SQL files, notebooks, and documentation us
 - `download_weather_2023_2025.sh` / `download_weather_2023_2025.py`  Downloads weather data.
 
 - `download_zone_lookup.sh`  Downloads taxi zone lookup data.
+- 
+- `taxi_zones.shp` and related shapefile components  Geographic boundary files used for Tableau map-based zone visualization.
 
 ---
 
